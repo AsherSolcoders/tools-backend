@@ -833,39 +833,120 @@ def pdf_add_text(files: list[Path], text: str, options: dict) -> ToolResult:
 
 @register("pdf-add-image")
 def pdf_add_image(files: list[Path], text: str, options: dict) -> ToolResult:
-    """Stamp a logo or picture onto chosen pages."""
+    """Place a logo or pictures onto chosen pages.
+
+    One image goes on every chosen page. Several images go one per page, in
+    upload order; any left over once the chosen pages run out get new pages at
+    the end, so none is dropped.
+    """
     guard = _need_pdf(files)
     if guard:
         return guard
     import fitz
 
-    if len(files) < 2:
-        return ToolResult(meta={"error": "Upload the PDF first, then the image to place on it."})
+    # Files arrive in whatever order the picker gave them (often by name), so
+    # the PDF is found by its content rather than assumed to come first.
+    pdfs = [f for f in files if _is_pdf_file(f)]
+    if not pdfs:
+        return ToolResult(meta={"error": "Add the PDF you want to place the images on."})
+    if len(pdfs) > 1:
+        return ToolResult(meta={"error": "Add one PDF at a time, together with the images."})
+    images = [f for f in files if f is not pdfs[0]]
+    if not images:
+        return ToolResult(meta={"error": "Add the image to place on the PDF, along with the PDF."})
     try:
-        doc = _open_pdf(files[0])
+        doc = _open_pdf(pdfs[0])
     except ValueError as e:
         return ToolResult(meta={"error": str(e)})
-    image_bytes = files[1].read_bytes()
-    try:
-        picture = fitz.Pixmap(image_bytes)
-    except Exception:  # noqa: BLE001
-        return ToolResult(meta={"error": "The second file is not a readable image."})
+    prepared = []
+    for f in images:
+        try:
+            prepared.append(_prepare_stamp_image(f))
+        except Exception:  # noqa: BLE001
+            return ToolResult(meta={"error": f"{_display_name(f)} is not a readable image."})
+
     spec = str(options.get("pages", "")).strip()
     targets = _parse_ranges(spec, doc.page_count) if spec else list(range(doc.page_count))
+    if not targets:
+        return ToolResult(meta={"error": "None of those pages are in this PDF."})
     width_percent = max(1, min(_float(options, "width_percent", 25), 100)) / 100
     margin = _int(options, "margin", 24)
     position = str(options.get("position", "top-right"))
-    for index in targets:
+    overlay = not _flag(options, "behind_text")
+
+    if len(prepared) == 1:
+        plan = [(index, prepared[0]) for index in targets]
+    else:
+        plan = list(zip(targets, prepared))
+        last = doc[targets[-1]].rect
+        for extra in prepared[len(targets):]:
+            doc.new_page(width=last.width, height=last.height)
+            plan.append((doc.page_count - 1, extra))
+
+    xrefs: dict[int, int] = {}
+    for index, (data, width, height) in plan:
         page = doc[index]
         rect = page.rect
         w = rect.width * width_percent
-        h = w * picture.height / max(1, picture.width)
+        h = w * height / max(1, width)
+        if h > rect.height - 2 * margin:
+            # A tall photo at a set width can run off the page; fit it instead.
+            h = max(1, rect.height - 2 * margin)
+            w = h * width / max(1, height)
         x0 = margin if "left" in position else (rect.width - w) / 2 if "center" in position else rect.width - w - margin
         y0 = margin if "top" in position else (rect.height - h) / 2 if "middle" in position else rect.height - h - margin
-        page.insert_image(fitz.Rect(x0, y0, x0 + w, y0 + h), stream=image_bytes,
-                          overlay=not _flag(options, "behind_text"))
-    return ToolResult(files=[_save_result(doc.tobytes(), f"stamped_{_stem(files[0])}.pdf")],
-                      meta={"pages_updated": len(targets)})
+        box = fitz.Rect(x0, y0, x0 + w, y0 + h)
+        # The same picture on many pages is stored once and referenced after.
+        key = id(data)
+        if key in xrefs:
+            page.insert_image(box, xref=xrefs[key], overlay=overlay)
+        else:
+            xrefs[key] = page.insert_image(box, stream=data, overlay=overlay)
+
+    added = max(0, len(prepared) - len(targets)) if len(prepared) > 1 else 0
+    meta = {"pages_updated": len(plan), "images": len(prepared)}
+    if added:
+        meta["pages_added"] = added
+    return ToolResult(files=[_save_result(doc.tobytes(garbage=3, deflate=True), f"stamped_{_stem(pdfs[0])}.pdf")],
+                      meta=meta)
+
+
+def _is_pdf_file(path: Path) -> bool:
+    with open(path, "rb") as fh:
+        return b"%PDF-" in fh.read(1024)
+
+
+def _display_name(path: Path) -> str:
+    return path.name.split("__", 1)[-1]
+
+
+# Longest side kept for a placed picture: sharp at full-page width when printed,
+# without carrying a 12-megapixel phone photo into the PDF for every page.
+_STAMP_MAX_PX = 2400
+
+
+def _prepare_stamp_image(path: Path) -> tuple[bytes, int, int]:
+    """Upright, size-capped image bytes plus their pixel size.
+
+    Phone photos are often stored sideways with an EXIF flag saying how to turn
+    them, which the PDF ignores, so the turn is applied here.
+    """
+    from PIL import Image, ImageOps
+
+    raw = path.read_bytes()
+    with Image.open(io.BytesIO(raw)) as im:
+        im.load()
+        orientation = im.getexif().get(0x0112, 1)
+        if orientation == 1 and max(im.size) <= _STAMP_MAX_PX and im.format in ("PNG", "JPEG"):
+            return raw, im.width, im.height
+        im = ImageOps.exif_transpose(im)
+        im.thumbnail((_STAMP_MAX_PX, _STAMP_MAX_PX))
+        out = io.BytesIO()
+        if im.mode in ("RGBA", "LA", "P") or "transparency" in im.info:
+            im.convert("RGBA").save(out, "PNG", optimize=True)
+        else:
+            im.convert("RGB").save(out, "JPEG", quality=90)
+        return out.getvalue(), im.width, im.height
 
 
 @register("pdf-header-footer")

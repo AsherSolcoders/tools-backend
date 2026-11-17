@@ -160,9 +160,17 @@ async def process_tool(
     max_bytes = (tool.max_upload_mb or settings.max_upload_mb) * 1024 * 1024
     if tool.supports_single_upload and not tool.supports_multi_upload and len(files) > 1:
         raise HTTPException(status_code=400, detail="This tool accepts only one file.")
+    if tool.max_files and len(files) > tool.max_files:
+        raise HTTPException(status_code=400, detail=f"Add up to {tool.max_files} files at a time.")
+    total_cap = tool.max_total_mb * 1024 * 1024 if tool.max_total_mb else None
+    total = 0
     saved_paths = []
     for upload in files:
         content = await upload.read()
+        total += len(content)
+        if total_cap and total > total_cap:
+            raise HTTPException(status_code=400,
+                                detail=f"The files add up to more than {tool.max_total_mb} MB. Add fewer or smaller files.")
         try:
             validate_upload(upload, tool.accepted_extensions, content, max_bytes)
         except UploadValidationError as e:

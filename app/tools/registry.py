@@ -145,6 +145,10 @@ class Option:
     max: float | None = None
 
 
+# Combined size of one batch on a multi-file tool, in MB (see ToolConfig.max_total_mb).
+DEFAULT_BATCH_MB = 60
+
+
 @dataclass
 class ToolConfig:
     name: str
@@ -173,6 +177,11 @@ class ToolConfig:
 
     accepted_extensions: list[str] = field(default_factory=list)  # empty = any
     max_upload_mb: int | None = None  # per-tool size cap; None = global default
+    # Per-request caps for multi-file tools. The page refuses files past these
+    # when they are added, so a big batch is stopped before it is uploaded
+    # rather than failing at the server after a long wait. None = no cap.
+    max_files: int | None = None
+    max_total_mb: int | None = None
     options: list[Option] = field(default_factory=list)
 
     # Pro tools — rich, fully client-side apps shown in a highlighted "Pro Tools"
@@ -181,6 +190,12 @@ class ToolConfig:
     pro: bool = False
     custom_ui: bool = False
     coming_soon: bool = False
+
+    def __post_init__(self) -> None:
+        # Every bulk tool gets the same combined-size cap unless it sets its own,
+        # so a large batch is refused on the page instead of failing at the server.
+        if self.supports_multi_upload and self.max_total_mb is None:
+            self.max_total_mb = DEFAULT_BATCH_MB
 
     def public_dict(self) -> dict:
         d = asdict(self)
@@ -753,6 +768,54 @@ define(ToolConfig(
         "Add line items with a description, quantity and rate — amounts calculate automatically.",
         "Set tax, discount, shipping, amount paid and your currency.",
         "Click Download PDF to save a clean, professional invoice.",
+    ],
+    input_kind=InputKind.options, client_side=True, pro=True, custom_ui=True,
+))
+define(ToolConfig(
+    name="Estimate Generator", slug="estimate-generator", category="pro-tools",
+    description="Create a professional job or project estimate with line items, optional extras, tax and a price range, then download a clean PDF.",
+    seo_keywords=["estimate generator", "free estimate maker", "job estimate template", "contractor estimate PDF"],
+    how_to_use=[
+        "Add your logo, your business details and who the estimate is for.",
+        "Fill in the project, location and reference, then add the line items with quantities and prices.",
+        "Mark any extras as optional, set discount and tax, and add a ± range if the final price may vary.",
+        "Edit the notes and terms, choose a colour and currency, then click Download PDF.",
+    ],
+    input_kind=InputKind.options, client_side=True, pro=True, custom_ui=True,
+))
+define(ToolConfig(
+    name="Quote Generator", slug="quote-generator", category="pro-tools",
+    description="Make a professional price quote with line items, optional extras, tax and an expiry date, then download a clean PDF.",
+    seo_keywords=["quote generator", "free quote maker", "price quotation template", "quotation PDF"],
+    how_to_use=[
+        "Add your logo, your business details and the client the quote is for.",
+        "Set the quote number, quote date and how long the price is valid.",
+        "Add the line items, mark any optional extras, and set discount and tax.",
+        "Edit the notes and terms, choose a colour and currency, then click Download PDF.",
+    ],
+    input_kind=InputKind.options, client_side=True, pro=True, custom_ui=True,
+))
+define(ToolConfig(
+    name="Purchase Order Generator", slug="purchase-order-generator", category="pro-tools",
+    description="Create a purchase order for your suppliers with item codes, units, shipping, tax and an approval section, then download a PDF.",
+    seo_keywords=["purchase order generator", "free PO template", "purchase order maker", "purchase order PDF"],
+    how_to_use=[
+        "Add your logo and fill in your company (Buyer), the Vendor and the Ship To address.",
+        "Set the PO number, PO date, delivery date and order details such as payment terms.",
+        "Add the items with code, quantity, unit and unit price, then set discount, shipping and tax.",
+        "Fill in who requested and approved the order, then click Download PDF.",
+    ],
+    input_kind=InputKind.options, client_side=True, pro=True, custom_ui=True,
+))
+define(ToolConfig(
+    name="Credit Note Generator", slug="credit-note-generator", category="pro-tools",
+    description="Issue a credit note against an invoice for returns, refunds or overcharges, with the balance after credit, then download a PDF.",
+    seo_keywords=["credit note generator", "free credit note template", "credit memo maker", "credit note PDF"],
+    how_to_use=[
+        "Add your logo, your business details and the customer you are crediting.",
+        "Enter the credit note number, the original invoice number and the reason for the credit.",
+        "Add the credited items and tax; enter the original invoice amount to show the balance after credit.",
+        "Fill in who authorised it, then click Download PDF.",
     ],
     input_kind=InputKind.options, client_side=True, pro=True, custom_ui=True,
 ))
@@ -4875,9 +4938,14 @@ define(ToolConfig(
 ))
 define(ToolConfig(
     name="Add Image to PDF", slug="pdf-add-image", category="pdf-tools",
-    description="Place a logo or picture on chosen pages.",
+    description="Place a logo or pictures on chosen pages of a PDF.",
     seo_keywords=['Add Image To PDF', 'Add Logo To PDF', 'Insert Picture Into PDF'],
-    how_to_use=['Upload the PDF, then the image', 'Pick the position', 'Download'],
+    how_to_use=[
+        "Upload your PDF together with one or more images, in any order.",
+        "One image is placed on every chosen page. Several images go one per page, in the order you added them, with extra pages added if needed. Files can add up to 60 MB in total.",
+        "Pick the pages, position and size.",
+        "Click Process and download the new PDF.",
+    ],
     input_kind=InputKind.file, supports_single_upload=True, supports_multi_upload=True,
     accepted_extensions=['pdf', 'png', 'jpg', 'jpeg', 'webp'], max_upload_mb=50,
     supports_download=True, supports_zip_download=True,

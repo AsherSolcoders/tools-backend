@@ -777,6 +777,101 @@ RICH: dict[str, dict] = {
              "every gradient, so the worst you will see is square corners instead of round ones."),
         ],
     },
+    "estimate-generator": {
+        "about": (
+            "Estimate Generator lets you put together a professional estimate for a job or project in a "
+            "few minutes. Add your logo and details, who the estimate is for, the project and location, and "
+            "the line items with quantities and prices. Subtotal, discount, tax and the total estimate are "
+            "worked out as you type.\n\n"
+            "Mark extras as optional so the client sees them without them being counted in the total, and "
+            "add a plus-or-minus range when the final price may move once work begins. Notes, terms and an "
+            "acceptance section for the client's signature are included, and you can pick a colour and any "
+            "of over 60 currencies.\n\n"
+            "Everything runs in your browser. Your draft is kept on this device so a refresh doesn't lose "
+            "it, and nothing is uploaded."
+        ),
+        "faqs": [
+            ("What is the difference between an estimate and a quote?",
+             "An estimate is an approximate price that may change once the work starts. A quote is a fixed "
+             "price for the listed work, usually valid until a set date. Use the Quote Generator for that."),
+            ("What are optional items?",
+             "Items you tick as optional are shown on the estimate in grey, but are not added to the total. "
+             "Their combined price is listed separately so the client can choose them."),
+            ("Is my estimate saved?",
+             "Your draft is saved in this browser only, so you can come back to it later. Click Start over "
+             "to clear it. Your logo is not saved."),
+        ],
+    },
+    "quote-generator": {
+        "about": (
+            "Quote Generator creates a clean, professional price quote you can send to a client. Fill in "
+            "your details and the client's, set the quote date and how long the price is valid, and add the "
+            "line items. Subtotal, discount, tax and the total are calculated for you.\n\n"
+            "You can list optional extras that stay out of the total, show a price range, mark prices as "
+            "tax-inclusive, and add notes, terms and an acceptance section the client can sign. Choose a "
+            "colour and currency, then download a ready-to-send PDF.\n\n"
+            "The quote is made entirely in your browser. Your draft is kept on this device, and nothing is "
+            "uploaded."
+        ),
+        "faqs": [
+            ("How long should a quote be valid?",
+             "Thirty days is common, and that is the default here. Change the Valid Until date to suit your "
+             "prices and materials."),
+            ("Can I show prices including tax?",
+             "Yes. Tick Prices include tax and the tax is shown as already included in the total instead of "
+             "being added on top."),
+            ("Can the client sign the quote?",
+             "The PDF has an acceptance section with lines for the client's name, signature and date, so it "
+             "can be printed and signed or signed digitally."),
+        ],
+    },
+    "purchase-order-generator": {
+        "about": (
+            "Purchase Order Generator helps you create a purchase order to send to a supplier. Add your "
+            "company as the buyer, the vendor and the delivery address, then set the PO number, PO date, "
+            "delivery date and order details such as payment terms and shipping method.\n\n"
+            "Items have an item code, description, quantity, unit and unit price, and the subtotal, discount, "
+            "shipping, tax and total PO amount are calculated as you go. The terms, special instructions and "
+            "an approval section for who requested and approved the order are included in the PDF.\n\n"
+            "Everything runs in your browser. The draft is saved on this device only and nothing is uploaded."
+        ),
+        "faqs": [
+            ("What is a purchase order?",
+             "A purchase order is the document a buyer sends a supplier to order goods or services. It sets "
+             "out what is being bought, the price and the delivery date, and the supplier's invoice should "
+             "quote its PO number."),
+            ("Can I add item codes and units?",
+             "Yes. Each line has an item code, description, quantity, unit (such as pcs, kg or boxes) and "
+             "unit price."),
+            ("Is my purchase order stored online?",
+             "No. It is made in your browser and the draft is kept only on this device. Click Start over to "
+             "clear it."),
+        ],
+    },
+    "credit-note-generator": {
+        "about": (
+            "Credit Note Generator lets you issue a credit note when a customer returns goods, is "
+            "overcharged or is owed a refund. Enter the credit note number, the original invoice it relates "
+            "to and the reason, then add the credited items. Amounts are shown as credits, with tax and the "
+            "total credit worked out for you.\n\n"
+            "Enter the original invoice amount and any previous credits to show the balance after this "
+            "credit. Notes and an authorisation section are included, and you can choose a colour and "
+            "currency before downloading the PDF.\n\n"
+            "The credit note is created in your browser. The draft is kept on this device and nothing is "
+            "uploaded."
+        ),
+        "faqs": [
+            ("What is a credit note?",
+             "A credit note reduces what a customer owes on an invoice, for example after a return, a "
+             "pricing mistake or a discount given afterwards. It references the original invoice number."),
+            ("How is the balance after credit worked out?",
+             "It is the original invoice amount, minus any previous credits, minus the total of this credit "
+             "note."),
+            ("Is my credit note saved?",
+             "Your draft is saved in this browser only. Your logo is not saved, and Start over clears "
+             "everything."),
+        ],
+    },
     "invoice-generator": {
         "about": (
             "Invoice Generator is a free online tool that helps freelancers, small businesses and "
