@@ -16,6 +16,7 @@ CATEGORY_LABELS = {
     "image-tools": "image",
     "text-tools": "text",
     "developer-tools": "developer",
+    "business-tools": "business",
 }
 
 
@@ -779,97 +780,182 @@ RICH: dict[str, dict] = {
     },
     "estimate-generator": {
         "about": (
-            "Estimate Generator lets you put together a professional estimate for a job or project in a "
-            "few minutes. Add your logo and details, who the estimate is for, the project and location, and "
-            "the line items with quantities and prices. Subtotal, discount, tax and the total estimate are "
-            "worked out as you type.\n\n"
-            "Mark extras as optional so the client sees them without them being counted in the total, and "
-            "add a plus-or-minus range when the final price may move once work begins. Notes, terms and an "
-            "acceptance section for the client's signature are included, and you can pick a colour and any "
-            "of over 60 currencies.\n\n"
-            "Everything runs in your browser. Your draft is kept on this device so a refresh doesn't lose "
-            "it, and nothing is uploaded."
+            "Estimate Generator helps you price a job or project before the work starts. Add your business, the client and the project, then list the work as line items. Extras can be marked as optional, so the client sees them without them being added to the total, and you can ask for a deposit on acceptance.\n\n"
+            "Choose from 15 designs, set an accent colour, add your logo and a drawn, typed or uploaded signature, and attach up to four reference images and links. Download the finished document as a PDF, a Word file, a PNG or JPG image, a CSV of the lines or a web page, or print it.\n\n"
+            "Everything is made in your browser and nothing is uploaded. Your draft saves automatically in this browser, and Saved keeps copies you can reopen later; export a backup file to keep one elsewhere."
         ),
         "faqs": [
             ("What is the difference between an estimate and a quote?",
-             "An estimate is an approximate price that may change once the work starts. A quote is a fixed "
-             "price for the listed work, usually valid until a set date. Use the Quote Generator for that."),
-            ("What are optional items?",
-             "Items you tick as optional are shown on the estimate in grey, but are not added to the total. "
-             "Their combined price is listed separately so the client can choose them."),
-            ("Is my estimate saved?",
-             "Your draft is saved in this browser only, so you can come back to it later. Click Start over "
-             "to clear it. Your logo is not saved."),
+             "An estimate is an approximate price that may change once the work starts. A quote is a firm price for the listed work, usually valid until a set date."),
+            ("How do optional items work?",
+             "Items marked as optional appear in their own section. The main total leaves them out, and the summary also shows the total with them, so the client can compare."),
+            ("Is my estimate uploaded anywhere?",
+             "No. It is made and saved in this browser. Clearing your browser data removes saved drafts, so export a backup if you need a permanent copy."),
         ],
     },
     "quote-generator": {
         "about": (
-            "Quote Generator creates a clean, professional price quote you can send to a client. Fill in "
-            "your details and the client's, set the quote date and how long the price is valid, and add the "
-            "line items. Subtotal, discount, tax and the total are calculated for you.\n\n"
-            "You can list optional extras that stay out of the total, show a price range, mark prices as "
-            "tax-inclusive, and add notes, terms and an acceptance section the client can sign. Choose a "
-            "colour and currency, then download a ready-to-send PDF.\n\n"
-            "The quote is made entirely in your browser. Your draft is kept on this device, and nothing is "
-            "uploaded."
+            "Quote Generator creates a clear, professional price quote for a client. Add your details, the client and the project, set how long the price is valid, and list the items. Optional add-ons are shown separately from the main total, and you can ask for a deposit when the quote is accepted. When the client says yes, turn the quote into an invoice in one click.\n\n"
+            "Choose from 15 designs, set an accent colour, add your logo and a drawn, typed or uploaded signature, and attach up to four reference images and links. Download the finished document as a PDF, a Word file, a PNG or JPG image, a CSV of the lines or a web page, or print it.\n\n"
+            "Everything is made in your browser and nothing is uploaded. Your draft saves automatically in this browser, and Saved keeps copies you can reopen later; export a backup file to keep one elsewhere."
         ),
         "faqs": [
-            ("How long should a quote be valid?",
-             "Thirty days is common, and that is the default here. Change the Valid Until date to suit your "
-             "prices and materials."),
-            ("Can I show prices including tax?",
-             "Yes. Tick Prices include tax and the tax is shown as already included in the total instead of "
-             "being added on top."),
-            ("Can the client sign the quote?",
-             "The PDF has an acceptance section with lines for the client's name, signature and date, so it "
-             "can be printed and signed or signed digitally."),
+            ("What is the difference between a quote and an invoice?",
+             "A quote is a price offered before work starts. When the client accepts, use Turn into an invoice to request payment with a due date."),
+            ("Why is the PDF an image rather than text?",
+             "The PDF is built from a high-resolution picture so it matches the preview exactly in every design. For selectable text, choose Print and then Save as PDF in your browser."),
+            ("Is a quote legally binding?",
+             "A quote is usually an offer, and once the client accepts it in writing it can become an agreement, depending on its wording and where you work. This tool does not give legal advice."),
         ],
     },
     "purchase-order-generator": {
         "about": (
-            "Purchase Order Generator helps you create a purchase order to send to a supplier. Add your "
-            "company as the buyer, the vendor and the delivery address, then set the PO number, PO date, "
-            "delivery date and order details such as payment terms and shipping method.\n\n"
-            "Items have an item code, description, quantity, unit and unit price, and the subtotal, discount, "
-            "shipping, tax and total PO amount are calculated as you go. The terms, special instructions and "
-            "an approval section for who requested and approved the order are included in the PDF.\n\n"
-            "Everything runs in your browser. The draft is saved on this device only and nothing is uploaded."
+            "Purchase Order Generator lets you send a supplier a formal order. Add your company as the buyer, the vendor and the delivery address, set the PO number, order date, requested delivery date and payment terms, then list what you are buying with quantities and unit costs. Tax and shipping are added to the total.\n\n"
+            "Choose from 15 designs, set an accent colour, add your logo and a drawn, typed or uploaded signature, and attach up to four reference images and links. Download the finished document as a PDF, a Word file, a PNG or JPG image, a CSV of the lines or a web page, or print it.\n\n"
+            "Everything is made in your browser and nothing is uploaded. Your draft saves automatically in this browser, and Saved keeps copies you can reopen later; export a backup file to keep one elsewhere."
         ),
         "faqs": [
-            ("What is a purchase order?",
-             "A purchase order is the document a buyer sends a supplier to order goods or services. It sets "
-             "out what is being bought, the price and the delivery date, and the supplier's invoice should "
-             "quote its PO number."),
-            ("Can I add item codes and units?",
-             "Yes. Each line has an item code, description, quantity, unit (such as pcs, kg or boxes) and "
-             "unit price."),
-            ("Is my purchase order stored online?",
-             "No. It is made in your browser and the draft is kept only on this device. Click Start over to "
-             "clear it."),
+            ("What is the difference between a PO and an invoice?",
+             "A purchase order is the buyer's request to buy. An invoice is the seller's request for payment. Use this tool when ordering, and an invoice when billing."),
+            ("Can I add reference images and links?",
+             "Yes. Upload up to four images and add reference links. They appear in a References section after the totals in every export."),
+            ("Is my document uploaded anywhere?",
+             "No. It is made and saved in this browser. Clearing your browser data removes saved drafts, so export a backup if you need a permanent copy."),
         ],
     },
     "credit-note-generator": {
         "about": (
-            "Credit Note Generator lets you issue a credit note when a customer returns goods, is "
-            "overcharged or is owed a refund. Enter the credit note number, the original invoice it relates "
-            "to and the reason, then add the credited items. Amounts are shown as credits, with tax and the "
-            "total credit worked out for you.\n\n"
-            "Enter the original invoice amount and any previous credits to show the balance after this "
-            "credit. Notes and an authorisation section are included, and you can choose a colour and "
-            "currency before downloading the PDF.\n\n"
-            "The credit note is created in your browser. The draft is kept on this device and nothing is "
-            "uploaded."
+            "Credit Note Generator lets you issue a credit note when you need to correct an invoice, accept a return or reduce what a customer owes. Enter the original invoice number so the credit is easy to match, explain the reason, and list the credited items with any tax, discount or shipping.\n\n"
+            "Choose from 15 designs, set an accent colour, add your logo and a drawn, typed or uploaded signature, and attach up to four reference images and links. Download the finished document as a PDF, a Word file, a PNG or JPG image, a CSV of the lines or a web page, or print it.\n\n"
+            "Everything is made in your browser and nothing is uploaded. Your draft saves automatically in this browser, and Saved keeps copies you can reopen later; export a backup file to keep one elsewhere."
         ),
         "faqs": [
-            ("What is a credit note?",
-             "A credit note reduces what a customer owes on an invoice, for example after a return, a "
-             "pricing mistake or a discount given afterwards. It references the original invoice number."),
-            ("How is the balance after credit worked out?",
-             "It is the original invoice amount, minus any previous credits, minus the total of this credit "
-             "note."),
-            ("Is my credit note saved?",
-             "Your draft is saved in this browser only. Your logo is not saved, and Start over clears "
-             "everything."),
+            ("When should I issue a credit note?",
+             "Issue one when you need to correct an invoice, process a return, or reduce an amount owed. Enter the original invoice number so the credit is easy to match."),
+            ("Can I add reference images and links?",
+             "Yes. Upload up to four images and add reference links. They appear in a References section after the totals in every export."),
+            ("Is my document uploaded anywhere?",
+             "No. It is made and saved in this browser. Clearing your browser data removes saved drafts, so export a backup if you need a permanent copy."),
+        ],
+    },
+    "proforma-invoice-generator": {
+        "about": (
+            "Proforma Invoice Generator creates the preliminary invoice that buyers, banks and customs often ask for before a sale is final. Add the seller, the buyer, the ship-to address and the shipment details, list the goods, and show tax, discount, shipping and any advance payment due.\n\n"
+            "Choose from 15 designs, set an accent colour, add your logo and a drawn, typed or uploaded signature, and attach up to four reference images and links. Download the finished document as a PDF, a Word file, a PNG or JPG image, a CSV of the lines or a web page, or print it.\n\n"
+            "Everything is made in your browser and nothing is uploaded. Your draft saves automatically in this browser, and Saved keeps copies you can reopen later; export a backup file to keep one elsewhere."
+        ),
+        "faqs": [
+            ("Is a proforma invoice a tax invoice?",
+             "No. A proforma is a preliminary document, often used for customs, banking or an advance payment. Issue a commercial invoice when the sale is final."),
+            ("Can I add reference images and links?",
+             "Yes. Upload up to four images and add reference links. They appear in a References section after the totals in every export."),
+            ("Is my document uploaded anywhere?",
+             "No. It is made and saved in this browser. Clearing your browser data removes saved drafts, so export a backup if you need a permanent copy."),
+        ],
+    },
+    "sales-order-generator": {
+        "about": (
+            "Sales Order Generator confirms a customer's order in writing: what they are buying, the price and when it will be delivered. Add your business, the customer and the delivery address, the customer's PO or reference, and the items, with tax, discount and shipping.\n\n"
+            "Choose from 15 designs, set an accent colour, add your logo and a drawn, typed or uploaded signature, and attach up to four reference images and links. Download the finished document as a PDF, a Word file, a PNG or JPG image, a CSV of the lines or a web page, or print it.\n\n"
+            "Everything is made in your browser and nothing is uploaded. Your draft saves automatically in this browser, and Saved keeps copies you can reopen later; export a backup file to keep one elsewhere."
+        ),
+        "faqs": [
+            ("What is the difference between a sales order and an invoice?",
+             "A sales order confirms what the customer ordered and when it will be delivered. An invoice asks for payment. Use the sales order to lock in the order, then invoice when you are ready to collect."),
+            ("Can I add reference images and links?",
+             "Yes. Upload up to four images and add reference links. They appear in a References section after the totals in every export."),
+            ("Is my document uploaded anywhere?",
+             "No. It is made and saved in this browser. Clearing your browser data removes saved drafts, so export a backup if you need a permanent copy."),
+        ],
+    },
+    "work-order-generator": {
+        "about": (
+            "Work Order Generator describes and authorises a job before it starts. Add the customer, the job site and the work details, set the scheduled date, and list labour and materials with quantities and rates. Tax is added to the total.\n\n"
+            "Choose from 15 designs, set an accent colour, add your logo and a drawn, typed or uploaded signature, and attach up to four reference images and links. Download the finished document as a PDF, a Word file, a PNG or JPG image, a CSV of the lines or a web page, or print it.\n\n"
+            "Everything is made in your browser and nothing is uploaded. Your draft saves automatically in this browser, and Saved keeps copies you can reopen later; export a backup file to keep one elsewhere."
+        ),
+        "faqs": [
+            ("What is the difference between a work order and an invoice?",
+             "A work order authorises and describes the job. An invoice requests payment after the work. Use the work order to start the job, then invoice when you are ready to collect."),
+            ("Can I add reference images and links?",
+             "Yes. Upload up to four images and add reference links. They appear in a References section after the totals in every export."),
+            ("Is my document uploaded anywhere?",
+             "No. It is made and saved in this browser. Clearing your browser data removes saved drafts, so export a backup if you need a permanent copy."),
+        ],
+    },
+    "packing-slip-generator": {
+        "about": (
+            "Packing Slip Generator lists what is inside a shipment, so the receiver can check it on arrival. Add the shipper, the delivery address, the ship date, carrier and tracking number, then list each item with its SKU and the quantities ordered and shipped. Backorders are worked out for you, and no prices are shown.\n\n"
+            "Choose from 15 designs, set an accent colour, add your logo and a drawn, typed or uploaded signature, and attach up to four reference images and links. Download the finished document as a PDF, a Word file, a PNG or JPG image, a CSV of the lines or a web page, or print it.\n\n"
+            "Everything is made in your browser and nothing is uploaded. Your draft saves automatically in this browser, and Saved keeps copies you can reopen later; export a backup file to keep one elsewhere."
+        ),
+        "faqs": [
+            ("Does a packing slip show prices?",
+             "No. A packing slip lists what is in the shipment, with quantities but no prices. Use an invoice to request payment."),
+            ("Can I add reference images and links?",
+             "Yes. Upload up to four images and add reference links. They appear in a References section after the totals in every export."),
+            ("Is my document uploaded anywhere?",
+             "No. It is made and saved in this browser. Clearing your browser data removes saved drafts, so export a backup if you need a permanent copy."),
+        ],
+    },
+    "timesheet-generator": {
+        "about": (
+            "Timesheet Generator records the hours worked over a period. Add your business and who the timesheet is for, set the period, and add a line for each day or task with the hours and the rate. Totals and any tax are worked out as you type.\n\n"
+            "Choose from 15 designs, set an accent colour, add your logo and a drawn, typed or uploaded signature, and attach up to four reference images and links. Download the finished document as a PDF, a Word file, a PNG or JPG image, a CSV of the lines or a web page, or print it.\n\n"
+            "Everything is made in your browser and nothing is uploaded. Your draft saves automatically in this browser, and Saved keeps copies you can reopen later; export a backup file to keep one elsewhere."
+        ),
+        "faqs": [
+            ("What is the difference between a timesheet and an invoice?",
+             "A timesheet records hours and rates for a period. An invoice requests payment. Use the timesheet to record time, then invoice when you are ready to collect."),
+            ("Can I add reference images and links?",
+             "Yes. Upload up to four images and add reference links. They appear in a References section after the totals in every export."),
+            ("Is my document uploaded anywhere?",
+             "No. It is made and saved in this browser. Clearing your browser data removes saved drafts, so export a backup if you need a permanent copy."),
+        ],
+    },
+    "payslip-generator": {
+        "about": (
+            "Payslip Generator creates a payslip for an employee in any country and currency. Add the employer, the employee and the employment details, set the pay period and pay date, then list earnings and deductions. Gross pay, total deductions and net pay are worked out, and net pay is also written out in words.\n\n"
+            "Choose from 15 designs, set an accent colour, add your logo and a drawn, typed or uploaded signature, and attach up to four reference images and links. Download the finished document as a PDF, a Word file, a PNG or JPG image, a CSV of the lines or a web page, or print it.\n\n"
+            "Everything is made in your browser and nothing is uploaded. Your draft saves automatically in this browser, and Saved keeps copies you can reopen later; export a backup file to keep one elsewhere."
+        ),
+        "faqs": [
+            ("Does this payslip calculate tax for my country?",
+             "No. It works for any country, but it does not calculate income tax, social security or other statutory deductions. Enter the amounts from your payroll calculation as deduction lines, and the tool adds them up."),
+            ("Which currencies can I use?",
+             "Choose any currency from the list. Net pay is written out in words for currencies with a known written name. For other currencies, the amount is shown in figures only."),
+            ("Is my document uploaded anywhere?",
+             "No. It is made and saved in this browser. Clearing your browser data removes saved drafts, so export a backup if you need a permanent copy."),
+        ],
+    },
+    "account-statement-generator": {
+        "about": (
+            "Account Statement Generator summarises a customer's account over a period. Set the opening balance, add each invoice as a charge and each payment received, and the running balance and the balance due are worked out for you.\n\n"
+            "Choose from 15 designs, set an accent colour, add your logo and a drawn, typed or uploaded signature, and attach up to four reference images and links. Download the finished document as a PDF, a Word file, a PNG or JPG image, a CSV of the lines or a web page, or print it.\n\n"
+            "Everything is made in your browser and nothing is uploaded. Your draft saves automatically in this browser, and Saved keeps copies you can reopen later; export a backup file to keep one elsewhere."
+        ),
+        "faqs": [
+            ("What is the difference between a statement and an invoice?",
+             "An invoice bills one sale. A statement summarises several invoices, payments and the balance due over a period."),
+            ("Can I add reference images and links?",
+             "Yes. Upload up to four images and add reference links. They appear in a References section after the totals in every export."),
+            ("Is my document uploaded anywhere?",
+             "No. It is made and saved in this browser. Clearing your browser data removes saved drafts, so export a backup if you need a permanent copy."),
+        ],
+    },
+    "passport-photo-maker": {
+        "about": (
+            "Passport Photo Maker turns an ordinary photo into a passport, visa or ID photo. Pick the country or form, from the US, UK, EU and Schengen, Canada, India, China and more, or set a custom size, and the crop and head guides follow that form's rules.\n\n"
+            "Fix the lighting and colour, replace the background with a plain colour, add a border, then lay the photos out on standard photo paper or A4 to print at home or at a print shop. Each country has exact rules, so check the official instructions before you submit.\n\n"
+            "Everything runs in your browser. Your photo is never uploaded."
+        ),
+        "faqs": [
+            ("Which countries and forms are included?",
+             "Presets cover passport and visa photos for the US, Canada, the UK, the EU and Schengen area, Germany, Australia, New Zealand, China, India, Japan, South Korea, Mexico, the UAE and the Philippines, plus common exam and ID card sizes. Use Custom size for any other form."),
+            ("Can I print several photos on one sheet?",
+             "Yes. The Print step lays copies out on standard photo paper or A4, ready to print at home or at a print shop."),
+            ("Is my photo uploaded?",
+             "No. The photo is edited in your browser and is only saved when you download it."),
         ],
     },
     "invoice-generator": {

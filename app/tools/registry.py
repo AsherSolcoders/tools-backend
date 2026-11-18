@@ -110,6 +110,12 @@ CATEGORIES: list[Category] = [
         content=_DEV_CONTENT.strip(),
     ),
     Category(
+        "business-tools", "Business Tools",
+        "Invoices, quotes, purchase orders, payslips and other business documents.", "briefcase",
+        meta_title="Free Business Document Generators – Invoice, Quote, PO & Payslip | ToolSimpli",
+        meta_description="Free online business document generators: invoices, quotes, estimates, purchase orders, credit notes, payslips, timesheets and more. 15 designs, PDF and Word export, no signup.",
+    ),
+    Category(
         "pro-tools", "Pro Tools", "Advanced, all-in-one tools that run entirely in your browser.", "sparkles",
         meta_title="Pro Tools – Advanced Free Online Tools | ToolSimpli",
         meta_description="ToolSimpli Pro Tools: powerful, all-in-one online apps like the PDF Studio, Invoice Generator and Resume Builder. Fast, private, and free.",
@@ -760,7 +766,7 @@ define(ToolConfig(
     accepted_extensions=["pdf"],
 ))
 define(ToolConfig(
-    name="Invoice Generator", slug="invoice-generator", category="pro-tools",
+    name="Invoice Generator", slug="invoice-generator", category="business-tools",
     description="Create professional invoices with line items, tax and totals, then download a clean PDF.",
     seo_keywords=["invoice generator", "free invoice maker", "create invoice online", "invoice PDF"],
     how_to_use=[
@@ -769,55 +775,150 @@ define(ToolConfig(
         "Set tax, discount, shipping, amount paid and your currency.",
         "Click Download PDF to save a clean, professional invoice.",
     ],
-    input_kind=InputKind.options, client_side=True, pro=True, custom_ui=True,
+    input_kind=InputKind.options, client_side=True, custom_ui=True,
 ))
 define(ToolConfig(
-    name="Estimate Generator", slug="estimate-generator", category="pro-tools",
-    description="Create a professional job or project estimate with line items, optional extras, tax and a price range, then download a clean PDF.",
+    name="Estimate Generator", slug="estimate-generator", category="business-tools",
+    description="Create a professional job or project estimate with line items, optional extras, reference images and a deposit, in 15 designs. Download PDF or Word.",
     seo_keywords=["estimate generator", "free estimate maker", "job estimate template", "contractor estimate PDF"],
     how_to_use=[
-        "Add your logo, your business details and who the estimate is for.",
-        "Fill in the project, location and reference, then add the line items with quantities and prices.",
-        "Mark any extras as optional, set discount and tax, and add a ± range if the final price may vary.",
-        "Edit the notes and terms, choose a colour and currency, then click Download PDF.",
+        "Enter your business, the client and the project; the live preview updates as you type.",
+        "Add the line items, and mark any extras as optional so they stay out of the total.",
+        "Set the tax, discount and deposit, and add notes and terms.",
+        "Open Templates to pick one of 15 designs and an accent colour; add your logo and a signature if you need them.",
+        "Open Export to download a PDF, Word, PNG, JPG or CSV copy, or print it. Drafts save in this browser automatically.",
     ],
-    input_kind=InputKind.options, client_side=True, pro=True, custom_ui=True,
+    input_kind=InputKind.options, client_side=True, custom_ui=True,
 ))
 define(ToolConfig(
-    name="Quote Generator", slug="quote-generator", category="pro-tools",
-    description="Make a professional price quote with line items, optional extras, tax and an expiry date, then download a clean PDF.",
+    name="Quote Generator", slug="quote-generator", category="business-tools",
+    description="Make a professional price quote with line items, optional add-ons, a validity date and a deposit, in 15 designs. Download PDF or Word.",
     seo_keywords=["quote generator", "free quote maker", "price quotation template", "quotation PDF"],
     how_to_use=[
-        "Add your logo, your business details and the client the quote is for.",
-        "Set the quote number, quote date and how long the price is valid.",
-        "Add the line items, mark any optional extras, and set discount and tax.",
-        "Edit the notes and terms, choose a colour and currency, then click Download PDF.",
+        "Enter your business, the client and the project, and set how long the quote is valid.",
+        "Add the line items, and mark any extras as optional add-ons.",
+        "Set the tax, discount and deposit, and add notes and terms.",
+        "Open Templates to pick one of 15 designs and an accent colour; add your logo and a signature if you need them.",
+        "Open Export to download a PDF, Word, PNG, JPG or CSV copy, or print it. Drafts save in this browser automatically.",
     ],
-    input_kind=InputKind.options, client_side=True, pro=True, custom_ui=True,
+    input_kind=InputKind.options, client_side=True, custom_ui=True,
 ))
 define(ToolConfig(
-    name="Purchase Order Generator", slug="purchase-order-generator", category="pro-tools",
-    description="Create a purchase order for your suppliers with item codes, units, shipping, tax and an approval section, then download a PDF.",
+    name="Purchase Order Generator", slug="purchase-order-generator", category="business-tools",
+    description="Create a purchase order for a supplier with vendor and delivery details, tax and shipping, in 15 designs. Download PDF or Word.",
     seo_keywords=["purchase order generator", "free PO template", "purchase order maker", "purchase order PDF"],
     how_to_use=[
-        "Add your logo and fill in your company (Buyer), the Vendor and the Ship To address.",
-        "Set the PO number, PO date, delivery date and order details such as payment terms.",
-        "Add the items with code, quantity, unit and unit price, then set discount, shipping and tax.",
-        "Fill in who requested and approved the order, then click Download PDF.",
+        "Enter your company as the buyer, the vendor and the ship-to address.",
+        "Set the PO number, order date, requested delivery date and payment terms.",
+        "Add the items with quantity and unit cost, then set tax and shipping.",
+        "Open Templates to pick one of 15 designs and an accent colour; add your logo and a signature if you need them.",
+        "Open Export to download a PDF, Word, PNG, JPG or CSV copy, or print it. Drafts save in this browser automatically.",
     ],
-    input_kind=InputKind.options, client_side=True, pro=True, custom_ui=True,
+    input_kind=InputKind.options, client_side=True, custom_ui=True,
 ))
 define(ToolConfig(
-    name="Credit Note Generator", slug="credit-note-generator", category="pro-tools",
-    description="Issue a credit note against an invoice for returns, refunds or overcharges, with the balance after credit, then download a PDF.",
+    name="Credit Note Generator", slug="credit-note-generator", category="business-tools",
+    description="Issue a credit note against an invoice for a return, a refund or a correction, in 15 designs. Download PDF or Word.",
     seo_keywords=["credit note generator", "free credit note template", "credit memo maker", "credit note PDF"],
     how_to_use=[
-        "Add your logo, your business details and the customer you are crediting.",
-        "Enter the credit note number, the original invoice number and the reason for the credit.",
-        "Add the credited items and tax; enter the original invoice amount to show the balance after credit.",
-        "Fill in who authorised it, then click Download PDF.",
+        "Enter your business, the customer and the original invoice number.",
+        "Explain the reason in Credit details, then add the credited items.",
+        "Set any tax, discount or shipping, and add notes.",
+        "Open Templates to pick one of 15 designs and an accent colour; add your logo and a signature if you need them.",
+        "Open Export to download a PDF, Word, PNG, JPG or CSV copy, or print it. Drafts save in this browser automatically.",
     ],
-    input_kind=InputKind.options, client_side=True, pro=True, custom_ui=True,
+    input_kind=InputKind.options, client_side=True, custom_ui=True,
+))
+define(ToolConfig(
+    name="Proforma Invoice Generator", slug="proforma-invoice-generator", category="business-tools",
+    description="Create a proforma invoice with shipment details, an advance payment and totals, in 15 designs. Download PDF or Word.",
+    seo_keywords=["proforma invoice generator", "free proforma invoice template", "pro forma invoice maker", "proforma invoice PDF"],
+    how_to_use=[
+        "Enter the seller, the buyer, the ship-to address and the shipment details.",
+        "Set the proforma number, date, validity and payment terms.",
+        "Add the items, then set tax, discount, shipping and the advance payment.",
+        "Open Templates to pick one of 15 designs and an accent colour; add your logo and a signature if you need them.",
+        "Open Export to download a PDF, Word, PNG, JPG or CSV copy, or print it. Drafts save in this browser automatically.",
+    ],
+    input_kind=InputKind.options, client_side=True, custom_ui=True,
+))
+define(ToolConfig(
+    name="Sales Order Generator", slug="sales-order-generator", category="business-tools",
+    description="Confirm a customer's order with a sales order showing items, delivery date and totals, in 15 designs. Download PDF or Word.",
+    seo_keywords=["sales order generator", "free sales order template", "sales order form", "sales order PDF"],
+    how_to_use=[
+        "Enter your business, the customer and the ship-to address.",
+        "Set the order number, order date, expected delivery and the customer's PO or reference.",
+        "Add the items, then set tax, discount and shipping.",
+        "Open Templates to pick one of 15 designs and an accent colour; add your logo and a signature if you need them.",
+        "Open Export to download a PDF, Word, PNG, JPG or CSV copy, or print it. Drafts save in this browser automatically.",
+    ],
+    input_kind=InputKind.options, client_side=True, custom_ui=True,
+))
+define(ToolConfig(
+    name="Work Order Generator", slug="work-order-generator", category="business-tools",
+    description="Create a work order with the job site, schedule, labour and materials, in 15 designs. Download PDF or Word.",
+    seo_keywords=["work order generator", "free work order template", "work order form", "job work order PDF"],
+    how_to_use=[
+        "Enter your business, the customer and the job site.",
+        "Describe the job in Work details and set the scheduled date.",
+        "Add labour and material lines with quantity and rate, then set the tax.",
+        "Open Templates to pick one of 15 designs and an accent colour; add your logo and a signature if you need them.",
+        "Open Export to download a PDF, Word, PNG, JPG or CSV copy, or print it. Drafts save in this browser automatically.",
+    ],
+    input_kind=InputKind.options, client_side=True, custom_ui=True,
+))
+define(ToolConfig(
+    name="Packing Slip Generator", slug="packing-slip-generator", category="business-tools",
+    description="Make a packing slip listing what's in a shipment, with quantities ordered, shipped and backordered, in 15 designs. Download PDF or Word.",
+    seo_keywords=["packing slip generator", "free packing slip template", "packing list maker", "packing slip PDF"],
+    how_to_use=[
+        "Enter the shipper and the ship-to address.",
+        "Add the ship date, related invoice number, carrier and tracking number.",
+        "List each item with its SKU, quantity ordered and quantity shipped; backorders are worked out for you.",
+        "Open Templates to pick one of 15 designs and an accent colour; add your logo and a signature if you need them.",
+        "Open Export to download a PDF, Word, PNG, JPG or CSV copy, or print it. Drafts save in this browser automatically.",
+    ],
+    input_kind=InputKind.options, client_side=True, custom_ui=True,
+))
+define(ToolConfig(
+    name="Timesheet Generator", slug="timesheet-generator", category="business-tools",
+    description="Record hours worked over a period with hourly rates and totals, in 15 designs. Download PDF or Word.",
+    seo_keywords=["timesheet generator", "free timesheet template", "weekly timesheet maker", "timesheet PDF"],
+    how_to_use=[
+        "Enter your business and who the timesheet is for.",
+        "Set the period start and end dates.",
+        "Add a line for each day or task with the hours and rate; totals are worked out for you.",
+        "Open Templates to pick one of 15 designs and an accent colour; add your logo and a signature if you need them.",
+        "Open Export to download a PDF, Word, PNG, JPG or CSV copy, or print it. Drafts save in this browser automatically.",
+    ],
+    input_kind=InputKind.options, client_side=True, custom_ui=True,
+))
+define(ToolConfig(
+    name="Payslip Generator", slug="payslip-generator", category="business-tools",
+    description="Create a payslip with earnings, deductions and net pay in words, for any country and currency, in 15 designs. Download PDF or Word.",
+    seo_keywords=["payslip generator", "free salary slip maker", "pay stub generator", "payslip PDF"],
+    how_to_use=[
+        "Enter the employer, the employee and the employment details.",
+        "Set the pay period, pay date and days paid.",
+        "Add earnings and deductions; the gross and net pay are worked out, with net pay in words.",
+        "Open Templates to pick one of 15 designs and an accent colour; add your logo and a signature if you need them.",
+        "Open Export to download a PDF, Word, PNG, JPG or CSV copy, or print it. Drafts save in this browser automatically.",
+    ],
+    input_kind=InputKind.options, client_side=True, custom_ui=True,
+))
+define(ToolConfig(
+    name="Account Statement Generator", slug="account-statement-generator", category="business-tools",
+    description="Create a customer statement listing invoices, payments, the running balance and the balance due, in 15 designs. Download PDF or Word.",
+    seo_keywords=["account statement generator", "free statement of account template", "customer statement maker", "account statement PDF"],
+    how_to_use=[
+        "Enter your business and the customer the statement is for.",
+        "Set the statement date, the period and the opening balance.",
+        "Add each invoice as a charge and each payment received; the running balance is worked out for you.",
+        "Open Templates to pick one of 15 designs and an accent colour; add your logo and a signature if you need them.",
+        "Open Export to download a PDF, Word, PNG, JPG or CSV copy, or print it. Drafts save in this browser automatically.",
+    ],
+    input_kind=InputKind.options, client_side=True, custom_ui=True,
 ))
 define(ToolConfig(
     name="Resume Builder", slug="resume-builder", category="pro-tools",
@@ -4652,17 +4753,15 @@ define(ToolConfig(
 ))
 define(ToolConfig(
     name="Passport Photo Maker", slug="passport-photo-maker", category="image-tools",
-    description="Crop to an official size and lay out a print sheet.",
-    seo_keywords=['Passport Photo Maker', 'ID Photo Tool', 'Visa Photo Size'],
-    how_to_use=['Upload your photo', 'Pick the country size', 'Download'],
-    input_kind=InputKind.file, supports_single_upload=True, supports_multi_upload=False,
-    accepted_extensions=['jpg', 'jpeg', 'png', 'webp', 'gif', 'bmp', 'tiff', 'avif'], max_upload_mb=25,
-    supports_download=True, supports_zip_download=False,
-    options=[
-        _opt("size", "Photo size", OptionType.select, default="US passport (2x2 in)", choices=["US passport (2x2 in)", "UK / EU passport (35x45 mm)", "India passport (35x45 mm)", "Schengen visa (35x45 mm)", "China visa (33x48 mm)", "Canada passport (50x70 mm)", "Australia passport (35x45 mm)"]),
-        _opt("dpi", "DPI", OptionType.number, default=300, min=150, max=1200),
-        _opt("print_sheet", "Also make a 6x4 print sheet", OptionType.boolean, default=True),
+    description="Make passport, visa and ID photos for any country: crop to the official size, fix the light, replace the background and print on standard paper.",
+    seo_keywords=["passport photo maker", "passport size photo online", "visa photo maker", "ID photo tool"],
+    how_to_use=[
+        "Upload a photo: drag and drop it, paste it, or click the box.",
+        "In Size and crop, pick the country or form, then line up the head with the guides.",
+        "Adjust Light and color, add a border, or replace the background with a plain colour.",
+        "In Print, lay the photos out on a paper size, then download from Export.",
     ],
+    input_kind=InputKind.options, client_side=True, custom_ui=True,
 ))
 define(ToolConfig(
     name="Image to ASCII Art", slug="image-to-ascii", category="image-tools",
