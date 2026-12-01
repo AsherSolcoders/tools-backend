@@ -426,6 +426,30 @@ define(ToolConfig(
 ))
 
 
+define(ToolConfig(
+    name="FileGuard", slug="file-guard", category="pdf-tools",
+    description="Check PDFs, Office documents and images for hidden scripts, macros, risky links and other warning signs before you open them. Runs in your browser.",
+    seo_keywords=["file safety scanner", "check pdf for malware", "is this file safe", "scan document for macros", "inspect file before opening"],
+    how_to_use=[
+        "Add the files you want to check, up to 50 at a time.",
+        "Wait for each file's inspection to finish.",
+        "Open a file to see what was found, and what could not be checked.",
+        "View the file safely in the viewer, or save and download the report.",
+    ],
+    input_kind=InputKind.options, client_side=True, custom_ui=True,
+))
+define(ToolConfig(
+    name="Sample Document Generator", slug="sample-document-generator", category="pdf-tools",
+    description="Create realistic sample documents in 20 formats, including PDF, Word, Excel and PowerPoint, at exact file sizes for testing uploads, previews and validation.",
+    seo_keywords=["sample document generator", "sample pdf download", "dummy file generator", "test file of specific size", "sample docx xlsx pptx"],
+    how_to_use=[
+        "Choose a format, such as PDF, Word, Excel or PowerPoint.",
+        "Pick a template and adjust the content.",
+        "Set the file size you need, if any.",
+        "Generate the file, check the preview, and download it.",
+    ],
+    input_kind=InputKind.options, client_side=True, custom_ui=True,
+))
 # ---- IMAGE TOOLS ----
 define(ToolConfig(
     name="Image Compressor", slug="image-compressor", category="image-tools",
@@ -565,6 +589,18 @@ define(ToolConfig(
 ))
 
 
+define(ToolConfig(
+    name="Blank Image Generator", slug="blank-image-generator", category="image-tools",
+    description="Make a blank white or solid color image in any size, add text and logos, create numbered image sets, or build test files up to 50 MB.",
+    seo_keywords=["blank image generator", "white image download", "solid color image generator", "placeholder image generator", "numbered images", "sample image for testing"],
+    how_to_use=[
+        "Choose what to make: a blank image, text on an image, a large test file or numbered images.",
+        "Pick a platform and image type, or type your own width and height.",
+        "Set the color, text, logo and file format. The preview updates as you go.",
+        "Select Download. One image saves directly; several arrive together in a ZIP.",
+    ],
+    input_kind=InputKind.options, client_side=True, custom_ui=True,
+))
 # ---- TEXT TOOLS ----
 define(ToolConfig(
     name="Online Notepad", slug="online-notepad", category="text-tools",
@@ -1099,6 +1135,19 @@ define(ToolConfig(
         "Pick your camera and microphone, and test your voice.",
         "Improve the picture with quick looks and enhancements.",
         "Take photos or record a video, then download them.",
+    ],
+    input_kind=InputKind.options, client_side=True, pro=True, custom_ui=True,
+))
+
+define(ToolConfig(
+    name="Author Dashboard", slug="author-dashboard", category="pro-tools",
+    description="Search a website across all your authors' Google Sheets and compare every price side by side, lowest first, converted to your currency.",
+    seo_keywords=["author dashboard", "guest post price comparison", "compare guest post prices", "search website in google sheets", "backlink price list"],
+    how_to_use=[
+        "Add the Google Sheets your authors sent you.",
+        "Choose the currency you want prices in.",
+        "Search a website to see every author's price, lowest first.",
+        "Filter by DA, PA, DR, traffic, country or category, then download the list.",
     ],
     input_kind=InputKind.options, client_side=True, pro=True, custom_ui=True,
 ))
@@ -4217,6 +4266,18 @@ define(ToolConfig(
         "Click Analyze content.",
         "Work through the results, proofreading and readability suggestions.",
         "Download a PDF report or the finished content.",
+    ],
+    input_kind=InputKind.options, client_side=True, custom_ui=True,
+))
+define(ToolConfig(
+    name="Anchor Text Extractor", slug="anchor-text-extractor", category="seo-tools",
+    description="Extract anchor text, link destinations and naked URLs from documents and pasted content, then filter, check and export them.",
+    seo_keywords=["anchor text extractor", "extract links from pdf", "extract hyperlinks from word", "naked url extractor", "anchor text checker"],
+    how_to_use=[
+        "Upload documents, paste content, or add a published Google Sheet or Google Doc link.",
+        "Select Extract links.",
+        "Filter, sort and group the links, and check whether the URLs work.",
+        "Export the results as CSV, Excel, JSON, text, HTML or PDF.",
     ],
     input_kind=InputKind.options, client_side=True, custom_ui=True,
 ))

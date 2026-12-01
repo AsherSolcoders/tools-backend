@@ -1202,6 +1202,133 @@ RICH: dict[str, dict] = {
              "No. Base64 is encoding, not encryption — it is easily reversible and provides no security. Use it for transport, not to hide secrets."),
         ],
     },
+    "blank-image-generator": {
+        "about": (
+            "Blank Image Generator makes plain white, black or solid color images at the exact pixel size "
+            "each platform asks for, including Facebook, X, Instagram, Pinterest, Reddit, YouTube, LinkedIn, "
+            "WordPress, Shopify, Wix and Weebly. You can also add movable text, logos and pictures, produce "
+            "up to 50 numbered placeholder images in one go, and create sample files of an exact size for "
+            "testing upload limits.\n\n"
+            "Every image and file is built on your device. Nothing you add is sent to a server."
+        ),
+        "features": [
+            "More than 200 ready-made sizes with search, plus custom sizes up to 8000 pixels",
+            "Download as PNG, JPG, WebP, GIF, BMP, TIFF, ICO, SVG, PSD or PDF",
+            "Text styles with 3D, outline, glow and gradient effects",
+            "Logos and pictures with adjustable size, rotation and opacity",
+            "Numbered sets using digits, words, Roman numerals or letters, with borders and logos",
+            "Test files from 1 KB to 50 MB in image, PDF, text, ZIP and audio formats",
+            "Undo, redo, reset, copy and full-size preview",
+        ],
+        "faqs": [
+            ("Are my images uploaded anywhere?",
+             "No. The images, logos and files are created and saved inside your browser. They never leave your device."),
+            ("How do I download a plain white image?",
+             "Choose Blank image, pick a size, leave the color on white and select Download. Choose another color at any time."),
+            ("Which sizes should I use for social media?",
+             "Pick the platform and the image type and the recommended size is filled in for you. Platforms change their "
+             "sizes from time to time, so check the platform's own help page for anything critical."),
+            ("How does the large test file reach an exact size?",
+             "The tool makes a real, valid file and then adds unused data inside it until it reaches the size you asked "
+             "for, to the byte. It opens normally and is useful for testing upload limits."),
+            ("Can I open the PSD in Photoshop?",
+             "Yes. The PSD is a standard flattened RGB file, so it opens as a single layer."),
+            ("Why is a format greyed out?",
+             "Some browsers cannot save every format. If AVIF or WebP is not available in your browser, the option is switched off."),
+        ],
+    },
+    "file-guard": {
+        "about": (
+            "FileGuard looks inside a file before you open it. Add PDFs, Word, Excel and PowerPoint files, "
+            "OpenDocument files, web pages, text files and images, and it reads their structure without running "
+            "anything in them. It reports warning signs such as scripts and auto-run actions in PDFs, macros and "
+            "remote templates in Office files, hidden or misleading links, script in SVG images, and files that "
+            "pretend to be a different type.\n\n"
+            "Each file gets a result: safe indicators, suspicious, malicious indicators, or unknown when it could "
+            "not be checked fully. Open a file to see every finding, its checksums and its metadata, view it "
+            "safely, and save or download a report. You can check up to 50 files at a time.\n\n"
+            "Everything is inspected in your browser and nothing is uploaded."
+        ),
+        "faqs": [
+            ("Is FileGuard an antivirus?",
+             "No. It inspects a file's structure for warning signs, and compares its checksum with a known-bad "
+             "list that you can add to. A clean result is not a guarantee. If a file is unexpected or comes from someone you do "
+             "not know, scan it with up-to-date antivirus software as well."),
+            ("Are my files uploaded?",
+             "No. Files are read and inspected inside your browser and never leave your device."),
+            ("Which files can it check?",
+             "PDFs, Office and OpenDocument files, web pages, text and data files, and common image formats. "
+             "Formats are identified from their content, not their name. Older DOC, XLS and PPT files, HEIC, RAW, "
+             "PSD and EPS get a more limited inspection, and video files are not accepted."),
+        ],
+    },
+    "sample-document-generator": {
+        "about": (
+            "Sample Document Generator creates realistic test files in 20 formats, including PDF, Word, Excel, "
+            "PowerPoint, OpenDocument, CSV, JSON, XML, HTML, RTF, text and common image formats. Pick a format "
+            "and a template, adjust the content, and set an exact file size when you need to test upload limits, "
+            "previews, validation or performance.\n\n"
+            "You can also generate a batch of up to 50 files at once, make deliberately broken files to test "
+            "error handling, and check each file's preview and details before you download it.\n\n"
+            "Files are created in your browser. Nothing you type or generate is uploaded."
+        ),
+        "faqs": [
+            ("Can I make a file of an exact size?",
+             "Yes. Set the size you need, up to 50 MB, and the file is padded to that size while staying a valid "
+             "file that opens normally."),
+            ("What are the negative samples?",
+             "They are intentionally invalid or unusual files, such as an empty or truncated file, for testing how "
+             "an app handles bad uploads."),
+            ("Does it need an internet connection?",
+             "Most formats are built entirely in your browser. PowerPoint and older Excel files need a small "
+             "open-source library, which is downloaded from a CDN the first time you use those formats."),
+        ],
+    },
+    "anchor-text-extractor": {
+        "about": (
+            "Anchor Text Extractor lists every link in your content with its anchor text and destination. Upload "
+            "PDF, Word, Excel, CSV, HTML, Markdown, RTF, JSON, XML or text files, paste content from a web page, "
+            "Word or Google Docs, or add a published Google Sheet or Google Doc link. It finds real hyperlinks "
+            "with their anchor text, naked URLs typed as plain text, image links and email links.\n\n"
+            "Search, filter, sort and group the results, spot duplicate URLs, see the domains you link to, and "
+            "check whether each URL still works. Export the list as CSV, Excel, JSON, text, HTML or PDF.\n\n"
+            "Documents are read in your browser and never uploaded. Only the URL check and fetching a published "
+            "document contact those addresses, and only when you ask."
+        ),
+        "faqs": [
+            ("What is a naked URL?",
+             "A web address written out as plain text, such as example.com, rather than a word or phrase linked to it."),
+            ("Can it read links from a PDF?",
+             "Yes. It reads the clickable links in a PDF and also finds web addresses written in its text."),
+            ("Why are some pasted links missing?",
+             "Links survive only when the clipboard carries them. Copy from the page or document itself rather than "
+             "from a plain-text source, and paste into the paste editor."),
+        ],
+    },
+    "author-dashboard": {
+        "about": (
+            "Author Dashboard brings the price lists your authors share as Google Sheets into one place. Add each "
+            "sheet once, and search any website to see every author who offers it, with prices converted to your "
+            "currency and the lowest first.\n\n"
+            "Filter by price, DA, PA, DR, UR, traffic, country, category or any other column, switch between table, "
+            "card and sheet views, and change a value when an author quotes you a different price. Add your "
+            "company details and logo, then download the list as an Excel, PDF, Word or CSV file with your "
+            "branding at the top. Sheets can sync automatically to stay up to date.\n\n"
+            "Your sheets, settings and branding are kept in your browser. The dashboard reads the sheets directly "
+            "from Google and the exchange rates from public rate services."
+        ),
+        "faqs": [
+            ("How do I add a sheet?",
+             "Share the Google Sheet so anyone with the link can view it, or publish it to the web, then paste its "
+             "link into Data sources. You can add a name before the link, such as Author A | link."),
+            ("Which column is used as the price?",
+             "The dashboard recognises common column names for the website, price, DA, PA and other metrics. The "
+             "Guide lists them and includes an example sheet you can copy."),
+            ("Where do the exchange rates come from?",
+             "From ExchangeRate-API, with Currency-API as a fallback. The Currency rates page shows when they were "
+             "last updated and lets you refresh them."),
+        ],
+    },
 }
 
 
